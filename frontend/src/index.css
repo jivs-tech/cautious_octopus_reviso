@@ -1,0 +1,332 @@
+:root {
+  /* Default Sand Neumorphic Palette */
+  --bg-main: #e6e1da;
+  --bg-card: #e6e1da;
+  --bg-card-hover: #ece7e0;
+  --bg-inset: #dcd7cf;
+  --text-primary: #3d3a36;
+  --text-secondary: #6e6962;
+  --text-muted: #9e978e;
+  --accent-orange: #e06d53;
+  --accent-gold: #e8b86d;
+  --accent-mint: #4ea685;
+  --card-border: 1px solid rgba(255, 255, 255, 0.4);
+  
+  /* Neumorphic Shadow Tokens */
+  --neu-flat: 9px 9px 18px #c4c0ba, -9px -9px 18px #ffffff;
+  --neu-flat-sm: 5px 5px 10px #c4c0ba, -5px -5px 10px #ffffff;
+  --neu-pressed: inset 5px 5px 10px #c4c0ba, inset -5px -5px 10px #ffffff;
+  --neu-card: 14px 14px 28px #c4c0ba, -14px -14px 28px #ffffff;
+  --radius-full: 9999px;
+  --radius-lg: 24px;
+  --radius-md: 16px;
+  --radius-sm: 10px;
+}
+
+[data-theme="dark"] {
+  --bg-main: #2b2522;
+  --bg-card: #2b2522;
+  --bg-card-hover: #332d29;
+  --bg-inset: #231e1b;
+  --text-primary: #f2ece9;
+  --text-secondary: #c9bfb9;
+  --text-muted: #8c8179;
+  --accent-orange: #f27d63;
+  --accent-gold: #f5c478;
+  --accent-mint: #5bc49d;
+  --card-border: 1px solid rgba(255, 255, 255, 0.05);
+
+  --neu-flat: 9px 9px 18px #1f1a18, -9px -9px 18px #37302c;
+  --neu-flat-sm: 5px 5px 10px #1f1a18, -5px -5px 10px #37302c;
+  --neu-pressed: inset 5px 5px 10px #1f1a18, inset -5px -5px 10px #37302c;
+  --neu-card: 14px 14px 28px #1f1a18, -14px -14px 28px #37302c;
+}
+
+[data-theme="pearl"] {
+  /* LUXURY OBSIDIAN PEARL THEME */
+  --bg-main: #060608;
+  --bg-card: #0d0d12;
+  --bg-card-hover: #14141c;
+  --bg-inset: #09090d;
+  --text-primary: #ffffff;
+  --text-secondary: #e2e8f0;
+  --text-muted: #94a3b8;
+  --accent-orange: #f88379;
+  --accent-gold: #fef08a;
+  --accent-mint: #6ee7b7;
+  --card-border: 1px solid rgba(255, 255, 255, 0.12);
+
+  --neu-flat: 0 10px 25px -5px rgba(0, 0, 0, 0.8), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+  --neu-flat-sm: 0 4px 12px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.1);
+  --neu-pressed: inset 0 4px 12px rgba(0, 0, 0, 0.9), inset 0 -1px 0 0 rgba(255, 255, 255, 0.05);
+  --neu-card: 0 16px 36px -8px rgba(0, 0, 0, 0.9), inset 0 1px 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background-color: var(--bg-main);
+  color: var(--text-primary);
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  transition: background-color 0.4s ease, color 0.4s ease;
+  min-height: 100vh;
+}
+
+/* Common Neumorphic Buttons */
+.neu-btn {
+  background: var(--bg-card);
+  box-shadow: var(--neu-flat-sm);
+  border: var(--card-border);
+  color: var(--text-primary);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: var(--radius-md);
+  user-select: none;
+}
+
+.neu-btn:hover {
+  box-shadow: var(--neu-flat);
+  transform: translateY(-2px);
+}
+
+.neu-btn:active, .neu-btn.active {
+  box-shadow: var(--neu-pressed);
+  transform: translateY(1px);
+}
+
+.neu-btn-primary {
+  background: linear-gradient(135deg, var(--accent-orange), #d1563b);
+  color: #ffffff !important;
+  border: none;
+  box-shadow: 4px 4px 10px rgba(224, 109, 83, 0.35);
+}
+
+.neu-btn-primary:hover {
+  box-shadow: 6px 6px 14px rgba(224, 109, 83, 0.45);
+}
+
+.neu-card {
+  background: var(--bg-card);
+  box-shadow: var(--neu-card);
+  border-radius: var(--radius-lg);
+  border: var(--card-border);
+  transition: all 0.3s ease;
+}
+
+.neu-input {
+  background: var(--bg-inset);
+  box-shadow: var(--neu-pressed);
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  color: var(--text-primary);
+  padding: 12px 16px;
+  border-radius: var(--radius-md);
+  outline: none;
+  width: 100%;
+  box-sizing: border-box;
+  font-size: 0.95rem;
+  transition: all 0.2s ease;
+}
+
+/* VERBATIM PEARL BUTTON CODE FROM UIVERSE.IO BY marcelodolza */
+.pearl-uiverse-btn {
+  --white: #ffe7ff;
+  --bg: #080808;
+  --radius: 100px;
+  outline: none;
+  cursor: pointer;
+  border: 0;
+  position: relative;
+  border-radius: var(--radius);
+  background-color: var(--bg);
+  transition: all 0.2s ease;
+  box-shadow:
+    inset 0 0.3rem 0.9rem rgba(255, 255, 255, 0.3),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.7),
+    inset 0 -0.4rem 0.9rem rgba(255, 255, 255, 0.5),
+    0 3rem 3rem rgba(0, 0, 0, 0.3),
+    0 1rem 1rem -0.6rem rgba(0, 0, 0, 0.8);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+}
+
+.pearl-uiverse-btn .wrap {
+  font-size: 16px;
+  font-weight: 500;
+  color: rgba(255, 255, 255, 0.9);
+  padding: 12px 28px;
+  border-radius: inherit;
+  position: relative;
+  overflow: hidden;
+}
+
+.pearl-uiverse-btn .wrap p {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0;
+  transition: all 0.2s ease;
+  transform: translateY(2%);
+  mask-image: linear-gradient(to bottom, white 40%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, white 40%, transparent);
+}
+
+.pearl-uiverse-btn .wrap p span:nth-child(2) {
+  display: none;
+}
+
+.pearl-uiverse-btn:hover .wrap p span:nth-child(1) {
+  display: none;
+}
+
+.pearl-uiverse-btn:hover .wrap p span:nth-child(2) {
+  display: inline-block;
+}
+
+.pearl-uiverse-btn .wrap::before,
+.pearl-uiverse-btn .wrap::after {
+  content: "";
+  position: absolute;
+  transition: all 0.3s ease;
+}
+
+.pearl-uiverse-btn .wrap::before {
+  left: -15%;
+  right: -15%;
+  bottom: 25%;
+  top: -100%;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.12);
+}
+
+.pearl-uiverse-btn .wrap::after {
+  left: 6%;
+  right: 6%;
+  top: 12%;
+  bottom: 40%;
+  border-radius: 22px 22px 0 0;
+  box-shadow: inset 0 10px 8px -10px rgba(255, 255, 255, 0.8);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.3) 0%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.pearl-uiverse-btn:hover {
+  box-shadow:
+    inset 0 0.3rem 0.5rem rgba(255, 255, 255, 0.4),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.7),
+    inset 0 -0.4rem 0.9rem rgba(255, 255, 255, 0.7),
+    0 3rem 3rem rgba(0, 0, 0, 0.3),
+    0 1rem 1rem -0.6rem rgba(0, 0, 0, 0.8);
+}
+
+.pearl-uiverse-btn:hover .wrap::before {
+  transform: translateY(-5%);
+}
+
+.pearl-uiverse-btn:hover .wrap::after {
+  opacity: 0.4;
+  transform: translateY(5%);
+}
+
+.pearl-uiverse-btn:hover .wrap p {
+  transform: translateY(-4%);
+}
+
+.pearl-uiverse-btn:active {
+  transform: translateY(4px);
+  box-shadow:
+    inset 0 0.3rem 0.5rem rgba(255, 255, 255, 0.5),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.8),
+    inset 0 -0.4rem 0.9rem rgba(255, 255, 255, 0.4),
+    0 3rem 3rem rgba(0, 0, 0, 0.3),
+    0 1rem 1rem -0.6rem rgba(0, 0, 0, 0.8);
+}
+
+/* 1. OFF-WHITE PEARL SHEEN VARIANT FOR ADD CARD BUTTON IN PEARL MODE */
+[data-theme="pearl"] .pearl-uiverse-btn.add-card-btn {
+  --bg: linear-gradient(145deg, #fdfcf7, #e8e4d8);
+  background: linear-gradient(145deg, #fdfcf7, #e8e4d8);
+  box-shadow:
+    inset 0 0.4rem 0.9rem rgba(255, 255, 255, 1),
+    inset 0 -0.2rem 0.4rem rgba(160, 150, 135, 0.5),
+    inset 0 -0.5rem 1rem rgba(255, 255, 255, 0.9),
+    0 1.2rem 2.2rem rgba(255, 255, 255, 0.2),
+    0 0.6rem 0.9rem -0.3rem rgba(0, 0, 0, 0.4);
+}
+
+[data-theme="pearl"] .pearl-uiverse-btn.add-card-btn .wrap p {
+  color: #1a1815 !important;
+  font-weight: 700;
+  mask-image: linear-gradient(to bottom, #1a1815 70%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, #1a1815 70%, transparent);
+}
+
+[data-theme="pearl"] .pearl-uiverse-btn.add-card-btn .wrap::before {
+  background-color: rgba(255, 255, 255, 0.6);
+}
+
+[data-theme="pearl"] .pearl-uiverse-btn.add-card-btn .wrap::after {
+  box-shadow: inset 0 10px 8px -10px rgba(255, 255, 255, 0.9);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.8) 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    rgba(180, 170, 155, 0.2) 100%
+  );
+}
+
+/* 2. OLIVE GREEN PEARL VARIANT ONLY FOR ADD CARD BUTTON IN SAND MODE */
+[data-theme="sand"] .pearl-uiverse-btn.add-card-btn {
+  --bg: linear-gradient(135deg, #6b8e23, #3b4a20);
+  background: linear-gradient(135deg, #6b8e23, #3b4a20);
+  box-shadow:
+    inset 0 0.3rem 0.9rem rgba(255, 255, 255, 0.4),
+    inset 0 -0.1rem 0.3rem rgba(0, 0, 0, 0.6),
+    inset 0 -0.4rem 0.9rem rgba(255, 255, 255, 0.3),
+    0 1.2rem 2rem rgba(107, 142, 35, 0.35),
+    0 0.6rem 0.9rem -0.3rem rgba(35, 45, 18, 0.6);
+}
+
+[data-theme="sand"] .pearl-uiverse-btn.add-card-btn .wrap p {
+  color: #ffffff !important;
+  font-weight: 700;
+  mask-image: linear-gradient(to bottom, white 60%, transparent);
+  -webkit-mask-image: linear-gradient(to bottom, white 60%, transparent);
+}
+
+[data-theme="sand"] .pearl-uiverse-btn.add-card-btn .wrap::before {
+  background-color: rgba(255, 255, 255, 0.15);
+}
+
+[data-theme="sand"] .pearl-uiverse-btn.add-card-btn .wrap::after {
+  box-shadow: inset 0 10px 8px -10px rgba(255, 255, 255, 0.7);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.35) 0%,
+    rgba(0, 0, 0, 0) 50%,
+    rgba(0, 0, 0, 0.1) 100%
+  );
+}
+
+.pearl-badge {
+  background: var(--bg-inset);
+  box-shadow: var(--neu-pressed);
+  padding: 6px 14px;
+  border-radius: var(--radius-full);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
